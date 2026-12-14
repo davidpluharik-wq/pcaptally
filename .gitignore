@@ -27,3 +27,9 @@ htmlcov/
 .idea/
 *.swp
 .DS_Store
+
+# local credentials
+.env
+.env.*
+*.pem
+*.key
