@@ -1,0 +1,7 @@
+include CHANGELOG.md
+include LICENSE
+recursive-include examples *
+recursive-include tests *
+recursive-include scripts *
+recursive-include tools *
+global-exclude __pycache__ *.py[cod]
