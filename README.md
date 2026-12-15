@@ -184,7 +184,9 @@ Checked field by field: frame length, IP version and addresses, TCP and UDP port
 flags, sequence number and payload length, the exact set of frames Wireshark marks as
 retransmissions, every DNS id/name/response/rcode tuple, and per-conversation frame and
 byte totals. The corpus is read as pcap, as pcapng written by this project, and as pcapng
-written by `editcap`, so both readers and both writers are in the comparison.
+written by `editcap`, so both readers and both writers are in the comparison. The
+generated timings keep the ambiguous frames away from Wireshark's 3 ms out-of-order
+window, because Wireshark 4.2 and 4.6 measure that window from different events.
 
 ## Development
 

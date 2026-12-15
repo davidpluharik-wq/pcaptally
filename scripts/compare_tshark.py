@@ -40,6 +40,10 @@ def corpus() -> Dict[str, List[Tuple[float, bytes]]]:
 
     captures: Dict[str, List[Tuple[float, bytes]]] = {}
 
+    # The timing keeps the ambiguous frames clear of Wireshark's 3 ms out-of-order
+    # window: 4.2 measures it from the last sequence advance, 4.6 from the last reverse
+    # ACK. Pack the exact retransmission and partial overlap closely, and leave more
+    # than 3 ms before the late fill, so both dissector versions classify them alike.
     tcp = [
         (0.000, support.tcp_frame(support.A, support.B, 40000, 443, 1000, 0, support.SYN)),
         (
@@ -56,19 +60,19 @@ def corpus() -> Dict[str, List[Tuple[float, bytes]]]:
             ),
         ),
         (
-            0.004,
+            0.0035,
             support.tcp_frame(
                 support.B, support.A, 443, 40000, 5001, 1101, support.ACK, b"b" * 200
             ),
         ),
         (
-            0.005,
+            0.004,
             support.tcp_frame(
                 support.A, support.B, 40000, 443, 1001, 5001, support.ACK, b"a" * 100
             ),
         ),
         (
-            0.006,
+            0.0045,
             support.tcp_frame(
                 support.A, support.B, 40000, 443, 1051, 5001, support.ACK, b"c" * 100
             ),
@@ -78,30 +82,30 @@ def corpus() -> Dict[str, List[Tuple[float, bytes]]]:
             support.tcp_frame(support.A, support.B, 40000, 443, 1251, 5001, support.ACK, b"d" * 50),
         ),
         (
-            0.008,
+            0.0105,
             support.tcp_frame(support.A, support.B, 40000, 443, 1151, 5001, support.ACK, b"e" * 50),
         ),
         (
-            0.009,
+            0.012,
             support.tcp_frame(
                 support.A, support.B, 40000, 443, 1351, 5201, support.RST | support.ACK
             ),
         ),
-        (0.010, support.tcp_frame(support.A, support.B, 40001, 80, 7000, 0, support.SYN)),
+        (0.013, support.tcp_frame(support.A, support.B, 40001, 80, 7000, 0, support.SYN)),
         (
-            0.011,
+            0.014,
             support.tcp_frame(
                 support.B, support.A, 80, 40001, 9000, 7001, support.SYN | support.ACK
             ),
         ),
         (
-            0.012,
+            0.015,
             support.tcp_frame(
                 support.A, support.B, 40001, 80, 7001, 9001, support.ACK, b"GET / HTTP/1.0\r\n\r\n"
             ),
         ),
         (
-            0.013,
+            0.016,
             support.tcp_frame(
                 support.A, support.B, 40001, 80, 7019, 9001, support.FIN | support.ACK
             ),
