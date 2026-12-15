@@ -1,5 +1,7 @@
 # pcaptally
 
+[![CI](https://github.com/davidpluharik-wq/pcaptally/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpluharik-wq/pcaptally/actions/workflows/ci.yml)
+
 Summarize a packet capture on a machine that has Python and nothing else: which
 conversations moved the most bytes, how much TCP was retransmitted or reset, and which DNS
 lookups failed. No libpcap, no tshark, no root, no network.
